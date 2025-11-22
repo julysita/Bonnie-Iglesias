@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bonnie Iglesias</title>
+
+<style>
+
+/* ---------------- RESET ---------------- */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Orbitron', sans-serif;
+}
+
+/* ---------------- COLORES ---------------- */
+:root{
+  --negro: #000000;
+  --rojo: #8b0016;
+  --rojo-neon: #ff002f;
+  --blanco: #ffffff;
+}
+
+/* ---------------- LOADER ---------------- */
+#loader-screen{
+  position: fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content:center;
+  align-items:center;
+  z-index: 999999;
+  animation: fadeOut 1s ease forwards;
+  animation-delay: 4s;
+}
+
+.loader-bar{
+  width: 80%;
+  height: 14px;
+  border: 2px solid var(--rojo-neon);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-top: 20px;
+  box-shadow: 0 0 20px var(--rojo-neon);
+}
+
+.loader-fill{
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #000, var(--rojo-neon), #000);
+  animation: loadFill 3.5s linear forwards;
+}
+
+#loader-screen h1{
+  color: var(--rojo-neon);
+  letter-spacing: 4px;
+  text-shadow: 0 0 12px var(--rojo-neon);
+  font-size: 1.7rem;
+}
+
+@keyframes loadFill{
+  from{ width: 0%; }
+  to{ width: 100%; }
+}
+
+@keyframes fadeOut{
+  to{ opacity: 0; visibility:hidden; }
+}
+
+/* ---------------- VIDEO DE FONDO ---------------- */
+video#bgVideo{
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -5;
+  filter: brightness(0.35) saturate(1.8);
+}
+
+/* ---------------- PARTICULAS ---------------- */
+#particles{
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: -1;
+}
+.particle{
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--rojo-neon);
+  opacity: 0.8;
+  border-radius: 50%;
+  animation: floatUp linear infinite;
+}
+@keyframes floatUp{
+  from{ transform: translateY(0); opacity:1; }
+  to{ transform: translateY(-120vh); opacity:0; }
+}
+
+/* ---------------- GLITCH EN TÍTULO ---------------- */
+.titulo-epico{
+  font-size: 2.4rem;
+  color: var(--rojo-neon);
+  letter-spacing: 4px;
+  text-shadow: 0 0 10px var(--rojo-neon);
+  margin-bottom: 35px;
+  position: relative;
+  animation: glitch 2.7s infinite;
+}
+
+@keyframes glitch{
+  0%{ text-shadow: 0 0 10px var(--rojo-neon); }
+  50%{ text-shadow: 4px 0 var(--rojo-neon), -4px 0 #41000f; }
+  100%{ text-shadow: 0 0 10px var(--rojo-neon); }
+}
+
+/* ---------------- SOMBRA DINÁMICA ---------------- */
+body{
+  background: #000;
+  transition: background 0.1s;
+}
+
+/* ---------------- CONTENIDO ---------------- */
+.contenido{
+  min-height: 100vh;
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--blanco);
+  animation: fadeIn 1.3s ease forwards;
+  opacity: 0;
+  animation-delay: 4s;
+}
+@keyframes fadeIn{
+  to{ opacity: 1; }
+}
+
+/* ---------------- FICHA BONNIE ---------------- */
+/* ---------------- FICHA BONNIE — NUEVO DISEÑO ÉPICO ---------------- */
+
+.ficha{
+  width: 90%;
+  max-width: 900px;
+  margin: auto;
+  padding: 40px;
+  background: linear-gradient(135deg, rgba(0,0,0,0.85), rgba(20,0,5,0.9));
+  border-radius: 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 25px var(--rojo-neon), inset 0 0 40px rgba(255,0,40,0.15);
+  animation: fichaPulse 3s infinite alternate ease-in-out;
+}
+
+/* ❗ Marco energético triple animado */
+.ficha::before,
+.ficha::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:18px;
+  border:2px solid var(--rojo-neon);
+  animation: borderGlow 2.5s infinite linear;
+  pointer-events:none;
+}
+.ficha::after{
+  animation-duration:4s;
+  opacity:0.5;
+}
+
+@keyframes borderGlow{
+  0%{ box-shadow:0 0 12px var(--rojo-neon); }
+  50%{ box-shadow:0 0 25px var(--rojo-neon); }
+  100%{ box-shadow:0 0 12px var(--rojo-neon); }
+}
+
+@keyframes fichaPulse{
+  0%{ transform:scale(1); }
+  100%{ transform:scale(1.015); }
+}
+
+/* ❗ Barrido tipo escáner */
+.ficha::before{
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255,0,40,0.08) 50%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  animation: scanner 3.2s infinite linear;
+}
+
+@keyframes scanner{
+  0%{ transform: translateY(-100%); }
+  100%{ transform: translateY(100%); }
+}
+
+/* Título Bonnie */
+.ficha h2{
+  font-size: 2.2rem;
+  color: var(--rojo-neon);
+  letter-spacing: 3px;
+  text-shadow: 0 0 18px var(--rojo-neon);
+  margin-bottom: 25px;
+}
+
+/* Imagen — borde energético vivo */
+.ficha img{
+  width: 50%;
+  display:block;
+  margin:0 auto 25px auto;
+  border-radius: 12px;
+  border: 2px solid var(--rojo-neon);
+  box-shadow: 
+    0 0 20px var(--rojo-neon),
+    0 0 35px rgba(255,0,40,0.5),
+    inset 0 0 12px rgba(255,0,40,0.2);
+  animation: imgPulse 2s infinite alternate;
+}
+
+@keyframes imgPulse{
+  0%{ box-shadow:0 0 15px var(--rojo-neon); }
+  100%{ box-shadow:0 0 35px var(--rojo-neon); }
+}
+
+/* Panel de stats epico */
+.ficha pre{
+  background: rgba(0,0,0,0.55);
+  border-left: 4px solid var(--rojo-neon);
+  padding: 20px;
+  border-radius: 6px;
+  font-size: 1.05rem;
+  line-height: 1.7;
+  text-align: left;
+  color: var(--blanco);
+  text-shadow: 0 0 5px rgba(255,0,60,0.6);
+  box-shadow: inset 0 0 14px rgba(255,0,40,0.25);
+  white-space: pre-wrap;
+  margin-top: 12px;
+}
+
+
+/* ---------------- COLUMNAS ---------------- */
+.columnas{
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+
+.columna{
+  width: 320px;
+  padding: 25px;
+  background: rgba(0,0,0,0.8);
+  border: 2px solid var(--rojo-neon);
+  border-radius: 12px;
+  text-align: center;
+  animation: rise 1.5s ease forwards;
+  opacity: 0;
+  transform-style: preserve-3d;
+  transition: 0.3s;
+  animation-delay: 4s;
+}
+@keyframes rise{
+  from{ transform: translateY(40px); opacity: 0; }
+  to{ transform: translateY(0); opacity: 1; }
+}
+
+.columna:hover{
+  transform: translateY(-10px) rotateX(8deg);
+  box-shadow: 0 0 30px var(--rojo-neon);
+}
+
+.columna img{
+  width: 60%;
+  border-radius: 10px;
+  border: 2px solid var(--rojo-neon);
+  margin-bottom: 10px;
+}
+
+.columna h3{
+  color: var(--rojo-neon);
+  margin-bottom: 10px;
+}
+
+.columna p{
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+/* ---------------- BOTÓN AUDIO ---------------- */
+.audio-control{
+  margin-top: 35px;
+}
+
+#audioBtn{
+  padding: 12px 35px;
+  border: 2px solid var(--rojo-neon);
+  background: transparent;
+  color: var(--rojo-neon);
+  font-size: 1rem;
+  letter-spacing: 2px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+#audioBtn:hover{
+  background: var(--rojo-neon);
+  color: var(--negro);
+}
+
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader-screen">
+  <h1>CARGANDO SISTEMA...</h1>
+  <div class="loader-bar">
+    <div class="loader-fill"></div>
+  </div>
+</div>
+
+<!-- VIDEO -->
+<video id="bgVideo" autoplay muted loop>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<!-- PARTICULAS -->
+<div id="particles"></div>
+
+<!-- CONTENIDO -->
+<div class="contenido">
+
+  <h1 class="titulo-epico">BLUE LOCK PROJECT</h1>
+
+  <div class="ficha">
+    <h2>Bonnie Iglesias</h2>
+    <img src="bonnie.jpg" alt="Bonnie Iglesias">
+
+<pre>
+            ｡   #𝘽𝙇𝙐𝙀 𝙇𝙊𝘾𝙆 𝙋𝙍𝙊𝙅𝙀𝘾𝙏 ‎‎
+                 ᯓ⚽︎ 𝙎𝙏𝘼𝙏𝙎 ㈱꯭ 
+              ⟢ 𝙉𝙤𝙢𝙗𝙧𝙚: Bonnie Iglesias
+                 ⟢ 𝙀𝙙𝙖𝙙: 20
+────────────────────
+⟬ 𝟑𝟐𝟓 𝐩𝐮𝐧𝐭𝐨𝐬 𝐚 𝐫𝐞𝐩𝐚𝐫𝐭𝐢𝐫 — 𝐦𝐚́𝐱. 𝟏𝟓𝟎 𝐩𝐨𝐫 𝐬𝐭𝐚𝐭 ⟭
+⟬ 𝐏𝐮𝐧𝐭𝐨𝐬 𝐞𝐱𝐭𝐫𝐚: 𝟎𝟎 ⟭
+────────────────────
+• 𝙋𝙖𝙨𝙚: 35
+• 𝙏𝙞𝙧𝙤: 150 (177)
+• 𝙁𝙞́𝙨𝙞𝙘𝙤: 61
+• 𝙍𝙚𝙜𝙖𝙩𝙚: 106
+• 𝘿𝙚𝙛𝙚𝙣𝙨𝙖: 27
+• 𝙑𝙚𝙡𝙤𝙘𝙞𝙙𝙖𝙙: 70
+────────────────────
+</pre>
+  </div>
+
+  <div class="columnas">
+
+    <div class="columna">
+      <img src="isagi.jpg" alt="Isagi Sub20">
+      <h3>Isagi Sub-20</h3>
+      <p>
+EDICION PARTIDO SUB-20
+
+EL CORAZÓN LATENTE DE BLUE LOCK
+
+LEGENDARIO
+
+Has destrozado el sueño de muchos jugadores para llegar a dónde estás hoy en día. Dentro del proyecto Blue Lock solo triunfa el más egoísta y ese eres tú. Tras sobrevivir a ese infierno lograste situarte dentro del equipo inicial por lo que tus habilidades están al nivel necesario para resaltar sobre el montón. Tu mejor habilidad es tu cerebro y conciencia superior por lo que recibes +5 puntos en todas tus estadísticas por ello. Como delantero tu mejor arma es tu disparo directo que no se tuerce ante ningún obstáculo y va a parar al punto exacto al que apuntas, sumando +12 de tiro de forma inicial, pero si te encuentras a 15 metros de portería sumas +10 puntos extras a la hora de rematar. Tu rango máximo de tiro es de 19 metros antes de comenzar a verte afectado por las reducciones correspondientes. Tu coordinación en equipo es de las mejores del proyecto pero aún así tus habilidades no te siguen el ritmo por lo que tu pase aumenta +10 de forma sólida. Tu físico no es la gran cosa, tu velocidad tampoco lo es, por lo que ambas estadísticas aumentan solamente +7 puntos. Tu regate, aunque extraño de ver por el nivel de los adversarios, suma +4 puntos a la estadística. Como detalle extra puedes predecir a jugadores impredecibles después de 9 post globales gracias a tu cabeza que nunca deja de maquinar.
+
+MI TIRO DIRECTO
+
+Te niegas a ceder a las circunstancias. Defensas bloqueando tu trayectoria o compañeros pidiendo el pase no cambian tu decisión. Disparas reduciendo -25% la defensa de quienes interfieran en tu tiro, mientras tú sumas +10 de tiro estés o no dentro de tu zona dorada. Si logras convertir esta oportunidad obtienes +10 puntos permanentes en tiro durante el resto del partido. Para usar esta habilidad debe mencionarse "MI TIRO DIRECTO". Tiene un cooldown de 4 turnos.
+
+DESAPARECIDO
+
+Robaste o adaptaste esta habilidad de un jugador que no destacaba en nada, pero ganaba espaldas con facilidad. Observando el campo visual del oponente puedes salir de su visión para tomar su espalda de forma inmediata, sin que pueda retroceder por el resto de la jugada. Esta habilidad posee 5 turnos de cooldown propios. Se usa mencionando "Desaparecido" y describiendo cómo tomas su espalda.
+
+SIÉNTELO, FLUYE CONMIGO
+
+Puedes influenciar psicológicamente a tus compañeros posicionándote siempre como la mejor opción para recibir un pase. Tu ego dicta el rumbo del partido creando jugadas instintivas. Ganas +4 puntos en todas tus estadísticas durante la jugada. Tiene 5 turnos de cooldown. Debe hacerse referencia a "Sientelo, fluye conmigo" durante el post.
+
+METAVISION IMPERFECTA × FACTOR SUERTE
+
+Obtienes durante un segundo una lucidez total del partido. Puedes anticiparte a cualquier balón suelto y obtenerlo sin ruleta. Ganas +7 puntos en todas tus estadísticas durante la jugada. Solo puede usarse una vez por partido y no es utilizable hasta que hayan pasado 9 post globales.
+      </p>
+    </div>
+
+    <div class="columna">
+      <img src="rin.jpg" alt="Rin Itoshi Sub20">
+      <h3>Rin Itoshi Sub-20</h3>
+      <p>
+ESTILO DEL MARIONETISTA ITOSHI RIN
+
+Pasiva de Estilo
+
+No naciste siendo un prodigio, pero te forjaste como uno. Fuiste impulsado por una herida, una traición, un vacío lleno de odio. No juegas por amor al balón, sino para dominar. Tu estilo es una red de trampas calculadas. Condicionas movimientos de aliados y enemigos incluso sin tocar el balón. Obligas a tus compañeros a usar sus habilidades cuando tú lo decides. Tu disparo es impredecible y letal, otorgándote +15 en Tiro. Tu lectura del juego te otorga +5 en todas tus estadísticas. Obtienes +11 en Físico por tu dureza mental. Tus amagues son secos e imposibles de leer, dándote +12 en Regate. Tu defensa (+7) te permite interceptar y cortar líneas. Tu velocidad (+8) funciona gracias a tu anticipación. Tu pase aumenta +5 por su precisión quirúrgica.
+
+Control del Marionetista
+
+Activas un estilo que obliga a tus aliados a usar sus habilidades dentro de tu rango de presión de 25 metros. Controlas el ritmo del partido y condicionas decisiones ofensivas de tus compañeros. Para usarlo debes mencionar Control del Marionetista. Cooldown de 8 turnos globales.
+
+Tiro con Curvatura de Exterior
+
+Golpeas con el exterior del pie creando una curva tardía imposible de leer incluso para Meta Visión avanzada (la primera vez). Obtienes +25% en Tiro inmediato. Si un rival intenta interceptarlo, su defensa se reduce en 25%. Para usarlo debes mencionarlo. Tiene un cooldown de 6 turnos propios.
+
+Regate con Finta × Conciencia Espacial
+
+Realizas una finta milimétrica imposible de leer. Fuerzas una ruleta de Regate vs Defensa. Tu Regate aumenta +25% y la Defensa del rival se reduce -25%. Si ganas, lo superas; si pierdes, su defensa se reduce -10% en la siguiente acción. Debes mencionarlo para usarlo. Cooldown de 5 turnos propios.
+
+MOVIMIENTO ESPECIAL EN ESTADO DE FLUJO
+
+Destrucción frontal
+
+Entras en un estado irracional donde usas la mejor estadística del rival en su contra, reduciendo 28% esa estadística (excepto New Gen Eleven). Si ganas, obtienes +12 permanente en físico y regate. Se debe mencionar la habilidad en el post.
+
+Destrucción del centro de gravedad
+
+Obligas a un enfrentamiento físico sin ruleta mientras tienes el balón. Si lo superas, el rival pierde -6 en físico todo el partido (excepto New Gen Eleven). Cooldown de 3 turnos. Se debe describir el choque físico y mencionar la habilidad.
+
+Como detalle extra, al entrar en estado de flow pierdes acceso al uso de "Control del Marionetista" hasta recuperar tu consciencia.
+      </p>
+    </div>
+
+  </div>
+
+  <div class="audio-control">
+    <button id="audioBtn">PLAY</button>
+    <audio id="musica" src="SIAMÉS The Wolf.mp3"></audio>
+  </div>
+
+</div>
+
+<!-- JS -->
+<script>
+
+/* AUDIO */
+let btn = document.getElementById("audioBtn");
+let music = document.getElementById("musica");
+let playing = false;
+
+btn.addEventListener("click", ()=> {
+  if(!playing){
+    music.play();
+    playing = true;
+    btn.textContent = "PAUSE";
+  }else{
+    music.pause();
+    playing = false;
+    btn.textContent = "PLAY";
+  }
+});
+
+/* PARTICULAS GENERADOR */
+const container = document.getElementById("particles");
+for(let i=0; i<60; i++){
+  let p = document.createElement("div");
+  p.classList.add("particle");
+  p.style.left = Math.random()*100+"%";
+  p.style.animationDuration = (3+Math.random()*5)+"s";
+  p.style.animationDelay = (-Math.random()*5)+"s";
+  container.appendChild(p);
+}
+
+/* SOMBRA DINÁMICA */
+document.addEventListener("mousemove", e=>{
+  document.body.style.background = `radial-gradient(circle at ${e.clientX}px ${e.clientY}px, rgba(255,0,47,0.15), black 70%)`;
+});
+
+</script>
+
+</body>
+</html>
